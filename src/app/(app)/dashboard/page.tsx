@@ -8,8 +8,15 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { LeadCard } from '@/components/lead-card';
+import { LeadListItem } from '@/components/lead-list-item';
 import type { Lead } from '@/lib/types';
+import {
+  Table,
+  TableBody,
+  TableHeader,
+  TableHead,
+  TableRow,
+} from '@/components/ui/table';
 
 const mockLeads: Lead[] = [];
 
@@ -60,12 +67,25 @@ export default function DashboardPage() {
       </div>
       
       {mockLeads.length > 0 ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-            {mockLeads.map((lead) => (
-            <LeadCard key={lead.id} lead={lead} />
-            ))}
+        <div className="border rounded-lg">
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead className="w-[350px]">Lead</TableHead>
+                <TableHead>Compañía</TableHead>
+                <TableHead>Industria</TableHead>
+                <TableHead>Ubicación</TableHead>
+                <TableHead className="text-right">Acciones</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {mockLeads.map((lead) => (
+                <LeadListItem key={lead.id} lead={lead} />
+              ))}
+            </TableBody>
+          </Table>
         </div>
-        ) : (
+      ) : (
         <div className="flex flex-col items-center justify-center text-center py-20 border-2 border-dashed rounded-lg">
             <Users className="h-16 w-16 text-muted-foreground/50 mb-4" />
             <h2 className="text-2xl font-bold">No se encontraron leads</h2>

@@ -1,6 +1,13 @@
 import { Star } from 'lucide-react';
-import { LeadCard } from '@/components/lead-card';
+import { LeadListItem } from '@/components/lead-list-item';
 import type { Lead } from '@/lib/types';
+import {
+  Table,
+  TableBody,
+  TableHeader,
+  TableHead,
+  TableRow,
+} from '@/components/ui/table';
 
 const mockSavedLeads: Lead[] = [];
 
@@ -13,10 +20,23 @@ export default function SavedLeadsPage() {
       </div>
 
       {mockSavedLeads.length > 0 ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-          {mockSavedLeads.map((lead) => (
-            <LeadCard key={lead.id} lead={lead} />
-          ))}
+        <div className="border rounded-lg">
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead className="w-[350px]">Lead</TableHead>
+                <TableHead>Compañía</TableHead>
+                <TableHead>Industria</TableHead>
+                <TableHead>Ubicación</TableHead>
+                <TableHead className="text-right">Acciones</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {mockSavedLeads.map((lead) => (
+                <LeadListItem key={lead.id} lead={lead} />
+              ))}
+            </TableBody>
+          </Table>
         </div>
       ) : (
         <div className="flex flex-col items-center justify-center text-center py-20 border-2 border-dashed rounded-lg">

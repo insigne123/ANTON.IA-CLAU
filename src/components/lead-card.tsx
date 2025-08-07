@@ -1,3 +1,4 @@
+
 "use client";
 
 import Image from 'next/image';
@@ -32,8 +33,8 @@ export function LeadCard({ lead }: { lead: Lead }) {
                 <Image 
                     src={`https://placehold.co/600x200.png`} 
                     alt={`${lead.company} banner`} 
-                    layout="fill"
-                    objectFit="cover"
+                    fill
+                    className="object-cover"
                     data-ai-hint="office building"
                 />
             </div>
