@@ -2,10 +2,7 @@ import { Send } from 'lucide-react';
 import { LeadCard } from '@/components/lead-card';
 import type { Lead } from '@/lib/types';
 
-const mockContactedLeads: Lead[] = [
-  { id: '1', name: 'Elena Vargas', title: 'Directora de Marketing', company: 'TechSolutions', location: 'Madrid, España', avatar: 'https://placehold.co/100x100.png', industry: 'Tecnología' },
-  { id: '4', name: 'Pedro Sanchez', title: 'Desarrollador Senior', company: 'Data Systems', location: 'Sevilla, España', avatar: 'https://placehold.co/100x100.png', industry: 'Tecnología' },
-];
+const mockContactedLeads: Lead[] = [];
 
 export default function ContactedLeadsPage() {
   return (

@@ -1,4 +1,4 @@
-import { Search, Filter } from 'lucide-react';
+import { Search, Filter, Users } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import {
@@ -11,16 +11,7 @@ import {
 import { LeadCard } from '@/components/lead-card';
 import type { Lead } from '@/lib/types';
 
-const mockLeads: Lead[] = [
-  { id: '1', name: 'Elena Vargas', title: 'Directora de Marketing', company: 'TechSolutions', location: 'Madrid, España', avatar: 'https://placehold.co/100x100.png', industry: 'Tecnología' },
-  { id: '2', name: 'Carlos Mendoza', title: 'Gerente de Producto', company: 'Innovate Co.', location: 'Barcelona, España', avatar: 'https://placehold.co/100x100.png', industry: 'Software' },
-  { id: '3', name: 'Laura Jimenez', title: 'CEO', company: 'Creative Minds', location: 'Valencia, España', avatar: 'https://placehold.co/100x100.png', industry: 'Publicidad' },
-  { id: '4', name: 'Pedro Sanchez', title: 'Desarrollador Senior', company: 'Data Systems', location: 'Sevilla, España', avatar: 'https://placehold.co/100x100.png', industry: 'Tecnología' },
-  { id: '5', name: 'Sofia Navarro', title: 'Analista de Negocios', company: 'HealthFirst', location: 'Madrid, España', avatar: 'https://placehold.co/100x100.png', industry: 'Salud' },
-  { id: '6', name: 'Javier Rios', title: 'Jefe de Ventas', company: 'Retail King', location: 'Bilbao, España', avatar: 'https://placehold.co/100x100.png', industry: 'Retail' },
-  { id: '7', name: 'Ana Morales', title: 'Especialista en RRHH', company: 'PeopleFirst', location: 'Barcelona, España', avatar: 'https://placehold.co/100x100.png', industry: 'Consultoría' },
-  { id: '8', name: 'David Alonso', title: 'Ingeniero de Software', company: 'Innovate Co.', location: 'Madrid, España', avatar: 'https://placehold.co/100x100.png', industry: 'Software' },
-];
+const mockLeads: Lead[] = [];
 
 export default function DashboardPage() {
   return (
@@ -68,11 +59,20 @@ export default function DashboardPage() {
         </div>
       </div>
       
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-        {mockLeads.map((lead) => (
-          <LeadCard key={lead.id} lead={lead} />
-        ))}
-      </div>
+      {mockLeads.length > 0 ? (
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            {mockLeads.map((lead) => (
+            <LeadCard key={lead.id} lead={lead} />
+            ))}
+        </div>
+        ) : (
+        <div className="flex flex-col items-center justify-center text-center py-20 border-2 border-dashed rounded-lg">
+            <Users className="h-16 w-16 text-muted-foreground/50 mb-4" />
+            <h2 className="text-2xl font-bold">No se encontraron leads</h2>
+            <p className="text-muted-foreground mt-2">Intenta ajustar tus filtros de búsqueda para encontrar nuevos leads.</p>
+            <Button className="mt-6 bg-accent hover:bg-accent/90 text-accent-foreground">Limpiar Búsqueda</Button>
+        </div>
+      )}
     </div>
   );
 }

@@ -18,7 +18,7 @@ export default function CompanyProfilePage() {
         <CardContent className="space-y-6">
           <div className="space-y-2">
             <Label htmlFor="company-name">Nombre de la Empresa</Label>
-            <Input id="company-name" defaultValue="Innovatech Solutions" />
+            <Input id="company-name" placeholder="Ej. Innovatech Solutions" />
           </div>
           <div className="space-y-2">
             <Label htmlFor="company-description">Descripción de la Empresa</Label>
@@ -26,17 +26,16 @@ export default function CompanyProfilePage() {
               id="company-description" 
               placeholder="Describe lo que hace tu empresa, tus productos y servicios..." 
               rows={6}
-              defaultValue="Innovatech Solutions provides cutting-edge software development and IT consulting services. We specialize in creating custom solutions that drive business growth and efficiency."
             />
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="space-y-2">
               <Label htmlFor="industry">Industria</Label>
-              <Input id="industry" defaultValue="Tecnología" />
+              <Input id="industry" placeholder="Ej. Tecnología" />
             </div>
             <div className="space-y-2">
               <Label htmlFor="website">Sitio Web</Label>
-              <Input id="website" type="url" defaultValue="https://innovatech.com" />
+              <Input id="website" type="url" placeholder="https://innovatech.com" />
             </div>
           </div>
         </CardContent>

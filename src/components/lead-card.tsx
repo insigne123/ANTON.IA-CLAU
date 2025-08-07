@@ -17,8 +17,8 @@ import { Badge } from './ui/badge';
 
 // Mock company profile for AI message generation
 const mockCompanyProfile = {
-    name: "Innovatech Solutions",
-    description: "Innovatech Solutions provides cutting-edge software development and IT consulting services. We specialize in creating custom solutions that drive business growth and efficiency."
+    name: "",
+    description: ""
 }
 
 export function LeadCard({ lead }: { lead: Lead }) {

@@ -1,4 +1,4 @@
-import { Search } from 'lucide-react';
+import { Search, Briefcase } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import {
   Select,
@@ -9,13 +9,9 @@ import {
 } from '@/components/ui/select';
 import { JobCard } from '@/components/job-card';
 import type { Job } from '@/lib/types';
+import { Button } from '@/components/ui/button';
 
-const mockJobs: Job[] = [
-  { id: '1', title: 'Frontend Developer', company: 'WebWeavers', location: 'Remoto', type: 'Full-time', description: 'Buscamos un desarrollador frontend con experiencia en React y Next.js para unirse a nuestro equipo.' },
-  { id: '2', title: 'Product Manager', company: 'Innovate Co.', location: 'Madrid, España', type: 'Full-time', description: 'Responsable de la visión y estrategia de nuestro producto SaaS líder en el mercado.' },
-  { id: '3', title: 'UX/UI Designer', company: 'Creative Minds', location: 'Barcelona, España', type: 'Contract', description: 'Contrato de 6 meses para rediseñar nuestra aplicación móvil, enfocado en la experiencia de usuario.' },
-  { id: '4', title: 'Backend Engineer (Go)', company: 'Data Systems', location: 'Remoto', type: 'Full-time', description: 'Desarrollador backend para construir y mantener microservicios de alto rendimiento en Go.' },
-];
+const mockJobs: Job[] = [];
 
 export default function JobSearchPage() {
   return (
@@ -61,11 +57,20 @@ export default function JobSearchPage() {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-        {mockJobs.map((job) => (
-          <JobCard key={job.id} job={job} />
-        ))}
-      </div>
+      {mockJobs.length > 0 ? (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            {mockJobs.map((job) => (
+            <JobCard key={job.id} job={job} />
+            ))}
+        </div>
+        ) : (
+        <div className="flex flex-col items-center justify-center text-center py-20 border-2 border-dashed rounded-lg">
+            <Briefcase className="h-16 w-16 text-muted-foreground/50 mb-4" />
+            <h2 className="text-2xl font-bold">No se encontraron trabajos</h2>
+            <p className="text-muted-foreground mt-2">Intenta ajustar tus filtros para encontrar nuevas oportunidades.</p>
+            <Button className="mt-6 bg-accent hover:bg-accent/90 text-accent-foreground">Limpiar Búsqueda</Button>
+        </div>
+      )}
     </div>
   );
 }

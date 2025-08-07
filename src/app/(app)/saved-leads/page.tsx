@@ -2,10 +2,7 @@ import { Star } from 'lucide-react';
 import { LeadCard } from '@/components/lead-card';
 import type { Lead } from '@/lib/types';
 
-const mockSavedLeads: Lead[] = [
-  { id: '2', name: 'Carlos Mendoza', title: 'Gerente de Producto', company: 'Innovate Co.', location: 'Barcelona, España', avatar: 'https://placehold.co/100x100.png', industry: 'Software' },
-  { id: '5', name: 'Sofia Navarro', title: 'Analista de Negocios', company: 'HealthFirst', location: 'Madrid, España', avatar: 'https://placehold.co/100x100.png', industry: 'Salud' },
-];
+const mockSavedLeads: Lead[] = [];
 
 export default function SavedLeadsPage() {
   return (
